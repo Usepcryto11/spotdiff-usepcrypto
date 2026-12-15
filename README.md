@@ -1,7 +1,8 @@
 # Dua Warung, Satu Beda
 
-[![make.fun bounty](https://img.shields.io/badge/make.fun-best--spot--the--difference--game-0f766e)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400)
-[![repo](https://img.shields.io/badge/github-spotdiff--usepcrypto-2d1b0e)](https://github.com/Usepcryto11/spotdiff-usepcrypto)
+[![make.fun · best-spot-the-difference-game-20261215-0400](https://make.fun/badge/best-spot-the-difference-game-20261215-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
+[![rank](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/Usepcryto11/spotdiff-usepcrypto/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
+[![reward](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/Usepcryto11/spotdiff-usepcrypto/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 
 Game **cari perbedaan** (spot-the-difference) original bertema pagi di
 Indonesia: dua gambar nyaris identik berdampingan, tujuh hal diam-diam
