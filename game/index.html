@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dua Warung, Satu Beda — Game Cari Perbedaan</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ctext x='16' y='23' font-size='19' font-weight='900' text-anchor='middle' fill='%23fff6e5' font-family='Verdana'%3E%E2%89%A0%3C/text%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #2d1b0e; --cream: #fff6e5; --paper: #ffedcb; --teal: #0f766e;
+    --teal-dark: #0b4f4a; --red: #c2410c; --amber: #f59e0b; --shadow: 0 14px 34px rgba(20,8,0,.38);
+  }
+  html, body { min-height: 100%; }
+  body {
+    font-family: "Segoe UI", "Trebuchet MS", Verdana, system-ui, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(900px 480px at 12% -8%, rgba(245,158,11,.42), transparent 60%),
+      radial-gradient(820px 520px at 96% 108%, rgba(15,118,110,.5), transparent 62%),
+      linear-gradient(160deg, #173f3a 0%, #12332e 46%, #2a1a0e 100%);
+    padding: 14px 16px 18px;
+  }
+  .wrap { max-width: 1232px; margin: 0 auto; }
+  header {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    background: linear-gradient(180deg, #fff8e8, var(--paper));
+    border: 3px solid #7c4a1e; border-radius: 18px; box-shadow: var(--shadow);
+    padding: 10px 18px 12px;
+  }
+  .logo {
+    width: 52px; height: 52px; flex: 0 0 52px; border-radius: 14px;
+    background: linear-gradient(145deg, var(--teal), var(--teal-dark));
+    color: #fff; display: grid; place-items: center;
+    font-size: 27px; font-weight: 900; letter-spacing: -1px;
+    box-shadow: inset 0 -4px 0 rgba(0,0,0,.25);
+  }
+  h1 { font-size: 31px; line-height: 1.05; letter-spacing: .2px; }
+  h1 .accent { color: var(--red); }
+  .tagline { font-size: 14px; color: #6b4a26; margin-top: 2px; font-weight: 600; }
+  .hud { margin-left: auto; display: flex; gap: 9px; flex-wrap: wrap; }
+  .chip {
+    background: #fffdf6; border: 2px solid #d9b77c; border-radius: 13px;
+    padding: 5px 13px 7px; text-align: center; min-width: 88px;
+    box-shadow: 0 3px 0 rgba(124,74,30,.35);
+  }
+  .chip .k { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: 1.4px; color: #96703c; text-transform: uppercase; }
+  .chip .v { display: block; font-size: 21px; font-weight: 900; line-height: 1.12; font-variant-numeric: tabular-nums; }
+  .chip.remain { background: linear-gradient(180deg, #fff1d6, #ffd98a); border-color: var(--amber); }
+  .chip.remain .v { color: var(--red); font-size: 24px; }
+  .stage { position: relative; margin-top: 13px; }
+  .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .panel {
+    background: linear-gradient(180deg, #fff8e8, #f7e3ba);
+    border: 3px solid #7c4a1e; border-radius: 18px; box-shadow: var(--shadow);
+    padding: 9px 10px 11px;
+  }
+  .panel.shake { animation: shake .38s ease; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); } 20% { transform: translateX(-7px); }
+    45% { transform: translateX(6px); } 70% { transform: translateX(-4px); } 88% { transform: translateX(3px); }
+  }
+  .panel .label {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-weight: 900; font-size: 14px; letter-spacing: 1.6px; text-transform: uppercase;
+    color: #7c4a1e; padding: 1px 4px 7px;
+  }
+  .panel .label .sub { letter-spacing: 0; text-transform: none; font-weight: 700; color: #a07a44; font-size: 12.5px; }
+  canvas.scene {
+    display: block; width: 100%; height: auto; border-radius: 11px;
+    border: 2px solid rgba(45,27,14,.55); cursor: crosshair; background: #fde9c8;
+  }
+  .bar {
+    margin-top: 13px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    background: rgba(255,246,229,.94); border: 3px solid #7c4a1e; border-radius: 16px;
+    box-shadow: var(--shadow); padding: 9px 14px;
+  }
+  .level-name { font-size: 18px; font-weight: 900; }
+  .level-name small { display: block; font-size: 12.5px; font-weight: 700; color: #96703c; }
+  .dots { display: flex; gap: 6px; margin: 0 4px; }
+  .dot { width: 17px; height: 17px; border-radius: 50%; border: 2.5px solid #b98d4f; background: #fffdf6; }
+  .dot.on { background: radial-gradient(circle at 35% 32%, #ffb199, var(--red) 70%); border-color: #7c2d12; }
+  .spacer { flex: 1; }
+  button {
+    font: inherit; font-weight: 900; font-size: 15px; cursor: pointer;
+    border-radius: 12px; border: 2.5px solid #7c4a1e; padding: 9px 17px;
+    background: linear-gradient(180deg, #fffdf6, #ffe9bd); color: var(--ink);
+    box-shadow: 0 4px 0 rgba(124,74,30,.55); transition: transform .06s ease, box-shadow .06s ease;
+  }
+  button:hover { filter: brightness(1.04); }
+  button:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(124,74,30,.55); }
+  button:disabled { opacity: .45; cursor: default; }
+  button.primary { background: linear-gradient(180deg, #14b8a6, var(--teal)); border-color: var(--teal-dark); color: #fff; box-shadow: 0 4px 0 rgba(11,79,74,.7); }
+  button.warn { background: linear-gradient(180deg, #fdba74, #ea580c); border-color: #7c2d12; color: #fff; box-shadow: 0 4px 0 rgba(124,45,18,.7); }
+  .keys { font-size: 12.5px; font-weight: 700; color: #7c5a30; }
+  .keys b { background: #fffdf6; border: 1.5px solid #d9b77c; border-bottom-width: 3px; border-radius: 6px; padding: 0 6px; }
+  .overlay {
+    position: absolute; inset: 0; display: none; place-items: center; z-index: 5;
+    background: rgba(23,38,34,.52); border-radius: 18px; padding: 18px;
+  }
+  .overlay.show { display: grid; }
+  .card {
+    max-width: 640px; width: 100%; text-align: center;
+    background: linear-gradient(180deg, #fffaf0, var(--paper));
+    border: 3.5px solid #7c4a1e; border-radius: 22px; box-shadow: var(--shadow);
+    padding: 26px 34px 28px;
+  }
+  .card h2 { font-size: 38px; line-height: 1.08; }
+  .card h2 .accent { color: var(--red); }
+  .card p { font-size: 16px; line-height: 1.5; margin: 12px auto 4px; color: #54381a; max-width: 52ch; }
+  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 6px; }
+  .how div { background: #fffdf6; border: 2px solid #e3c48c; border-radius: 14px; padding: 11px 10px; font-size: 13.5px; font-weight: 700; line-height: 1.4; color: #6b4a26; }
+  .how .big { display: block; font-size: 23px; margin-bottom: 3px; }
+  .stars { font-size: 46px; letter-spacing: 8px; color: var(--amber); text-shadow: 0 3px 0 rgba(124,74,30,.4); line-height: 1.1; }
+  .stars .off { color: #d8c49c; }
+  .stats { display: flex; justify-content: center; gap: 26px; margin: 14px 0 4px; flex-wrap: wrap; }
+  .stats div b { display: block; font-size: 26px; font-variant-numeric: tabular-nums; }
+  .stats div span { font-size: 11px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: #96703c; }
+  .card .row { display: flex; gap: 11px; justify-content: center; margin-top: 19px; flex-wrap: wrap; }
+  .card button { font-size: 17px; padding: 12px 26px; }
+  .toast {
+    position: absolute; left: 50%; top: 14px; transform: translateX(-50%) translateY(-8px);
+    background: rgba(45,27,14,.92); color: #ffe9bd; font-weight: 900; font-size: 16px;
+    padding: 9px 20px; border-radius: 999px; opacity: 0; pointer-events: none; z-index: 6;
+    transition: opacity .18s ease, transform .18s ease; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  footer { text-align: center; color: rgba(255,237,203,.75); font-size: 12.5px; font-weight: 600; margin-top: 12px; }
+  @media (max-width: 860px) {
+    .panels { grid-template-columns: 1fr; }
+    h1 { font-size: 24px; } .hud { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">≠</div>
+    <div>
+      <h1>Dua Warung, <span class="accent">Satu Beda</span></h1>
+      <div class="tagline">Game cari perbedaan — dua gambar nyaris sama, mata jeli yang menang.</div>
+    </div>
+    <div class="hud">
+      <div class="chip remain"><span class="k">Sisa beda</span><span class="v" id="hud-remain">7</span></div>
+      <div class="chip"><span class="k">Waktu</span><span class="v" id="hud-time">00:00</span></div>
+      <div class="chip"><span class="k">Skor</span><span class="v" id="hud-score">0</span></div>
+      <div class="chip"><span class="k">Salah klik</span><span class="v" id="hud-miss">0</span></div>
+    </div>
+  </header>
+
+  <div class="stage" id="stage">
+    <div class="panels">
+      <div class="panel" id="panel-a">
+        <div class="label"><span>Gambar A</span><span class="sub">klik bedanya di sini…</span></div>
+        <canvas class="scene" id="cv-a" width="560" height="440"></canvas>
+      </div>
+      <div class="panel" id="panel-b">
+        <div class="label"><span>Gambar B</span><span class="sub">…atau di sini, sama saja</span></div>
+        <canvas class="scene" id="cv-b" width="560" height="440"></canvas>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="overlay" id="overlay"></div>
+  </div>
+
+  <div class="bar">
+    <div class="level-name"><span id="level-title">Level 1 · Warung Kopi Pagi</span><small id="level-sub">Tujuh perbedaan bersembunyi di antara toples dan bangku.</small></div>
+    <div class="dots" id="dots"></div>
+    <div class="spacer"></div>
+    <button id="btn-hint" class="warn">Petunjuk (<span id="hint-left">3</span>)</button>
+    <button id="btn-restart">Ulangi</button>
+    <button id="btn-pause">Jeda</button>
+    <button id="btn-sound">Suara: Nyala</button>
+    <span class="keys"><b>H</b> petunjuk · <b>R</b> ulangi · <b>P</b> jeda · <b>M</b> suara · <b>1–3</b> level</span>
+  </div>
+
+  <footer>Original, offline, tanpa unduhan — gambar digambar langsung dengan canvas. Klik yang salah menambah 5 detik.</footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
